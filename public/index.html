@@ -1,25 +1,229 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrinceAI — Local workspace</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/styles.css"></head><body>
-<div id="app">
-<aside id="sidebar" class="sidebar">
-  <div class="brand"><div class="brand-mark">✳</div><div><strong>PrinceAI</strong><small>Personal workspace</small></div><button id="collapse" class="icon mobile-only" aria-label="Close sidebar">×</button></div>
-  <button class="new-chat" id="newChat"><span>＋</span> New chat <kbd>⌘ K</kbd></button>
-  <div class="search"><span>⌕</span><input id="search" placeholder="Search conversations" aria-label="Search conversations"></div>
-  <div class="side-label">RECENT CHATS</div><nav id="history" aria-label="Chat history"></nav>
-  <div class="side-bottom"><button id="modelsBtn" class="side-action"><span>▤</span> Installed models <span id="modelCount" class="count">—</span></button><button id="settingsBtn" class="side-action"><span>⚙</span> Settings</button><div class="device"><div class="avatar">S</div><div><strong>Sanam</strong><small>Local workspace</small></div><span id="sideDot" class="dot"></span></div></div>
-</aside>
-<main>
-<header><div class="header-left"><button id="menuBtn" class="icon mobile-only" aria-label="Open sidebar">☰</button><div class="model-control"><label for="modelSelect">MODEL</label><select id="modelSelect" aria-label="Select Ollama model"><option>Discovering models…</option></select></div><button id="refresh" class="icon" title="Refresh models" aria-label="Refresh models">↻</button></div><div class="header-right"><div id="connection" class="status"><span class="dot"></span><span>Checking Ollama</span></div><button id="exportBtn" class="secondary" title="Export this conversation">Export <span>↗</span></button></div></header>
-<div id="scroll" class="scroll">
-<section id="welcome" class="welcome"><div class="hero-mark">✳</div><h1>What can we create today?</h1><p>Your private AI workspace. Powered by your Mac.</p><div class="suggestions">
-<button data-prompt="Help me design a secure REST API for my Angular and Laravel marketplace."><span class="suggest-icon">⌘</span><strong>Build something</strong><small>Plan, write and review code</small><span class="arrow">↗</span></button>
-<button data-prompt="Explain a complex cybersecurity concept with a practical example."><span class="suggest-icon">◇</span><strong>Learn something</strong><small>Explore and understand ideas</small><span class="arrow">↗</span></button>
-<button data-prompt="Write a creative travel video description for a scenic hill and lake."><span class="suggest-icon">✎</span><strong>Write something</strong><small>Draft, refine and brainstorm</small><span class="arrow">↗</span></button>
-<button data-prompt="Help me break a complex project into manageable steps."><span class="suggest-icon">☷</span><strong>Work through a problem</strong><small>Reason, plan and make decisions</small><span class="arrow">↗</span></button>
-</div></section>
-<section id="messages" aria-live="polite" aria-label="Conversation"></section>
-</div>
-<div class="composer-wrap"><div id="notice" role="status" class="notice" hidden></div><form id="composer"><textarea id="prompt" rows="2" placeholder="Ask anything…" aria-label="Your message"></textarea><div class="composer-bar"><span class="composer-hint"><span class="tiny-dot"></span> <span id="routeHint">Automatic model selection</span> · Enter to send</span><button type="submit" id="sendBtn" class="send" title="Send message">↑</button><button type="button" id="stopBtn" class="send stop" hidden title="Stop response">■</button></div></form><p class="footer">Your conversations stay in this browser. AI can make mistakes.</p></div>
-</main></div>
-<dialog id="settings"><div class="dialog-header"><div><h2>Settings</h2><p>Configure your local chat experience.</p></div><button class="icon close-dialog" aria-label="Close">×</button></div><label class="field">Theme<select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label><label class="field">Context length<select id="context"><option value="2048">2,048 tokens</option><option value="4096">4,096 tokens (recommended)</option><option value="8192">8,192 tokens</option><option value="16384">16,384 tokens</option></select></label><label class="field">Temperature <span id="tempValue">0.7</span><input type="range" id="temp" min="0" max="2" step="0.1"></label><label class="field">System instructions<textarea id="system" rows="3" placeholder="Optional instructions for the AI"></textarea></label><button class="primary" id="saveSettings">Save settings</button></dialog>
-<dialog id="models"><div class="dialog-header"><div><h2>Installed models</h2><p>Discovered directly from your Ollama server.</p></div><button class="icon close-dialog" aria-label="Close">×</button></div><div id="modelList"></div><button class="primary" id="refreshModels">Refresh list</button></dialog>
-<script type="module" src="/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PrinceAI — Local workspace</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="sidebar" class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">✳</div>
+          <div><strong>PrinceAI</strong><small>Personal workspace</small></div>
+          <button
+            id="collapse"
+            class="icon mobile-only"
+            aria-label="Close sidebar"
+          >
+            ×
+          </button>
+        </div>
+        <button class="new-chat" id="newChat">
+          <span>＋</span> New chat <kbd>⌘ K</kbd>
+        </button>
+        <div class="search">
+          <span>⌕</span
+          ><input
+            id="search"
+            placeholder="Search conversations"
+            aria-label="Search conversations"
+          />
+        </div>
+        <div class="side-label">RECENT CHATS</div>
+        <nav id="history" aria-label="Chat history"></nav>
+        <div class="side-bottom">
+          <button id="modelsBtn" class="side-action">
+            <span>▤</span> Installed models
+            <span id="modelCount" class="count">—</span></button
+          ><button id="settingsBtn" class="side-action">
+            <span>⚙</span> Settings
+          </button>
+          <div class="device">
+            <div class="avatar">S</div>
+            <div><strong>Sanam</strong><small>Local workspace</small></div>
+            <span id="sideDot" class="dot"></span>
+          </div>
+        </div>
+      </aside>
+      <main>
+        <header>
+          <div class="header-left">
+            <button
+              id="menuBtn"
+              class="icon mobile-only"
+              aria-label="Open sidebar"
+            >
+              ☰
+            </button>
+            <div class="model-control">
+              <label for="modelSelect">MODEL</label
+              ><select id="modelSelect" aria-label="Select Ollama model">
+                <option>Discovering models…</option>
+              </select>
+            </div>
+            <button
+              id="refresh"
+              class="icon"
+              title="Refresh models"
+              aria-label="Refresh models"
+            >
+              ↻
+            </button>
+          </div>
+          <div class="header-right">
+            <div id="connection" class="status">
+              <span class="dot"></span><span>Checking Ollama</span>
+            </div>
+            <button
+              id="exportBtn"
+              class="secondary"
+              title="Export this conversation"
+            >
+              Export <span>↗</span>
+            </button>
+          </div>
+        </header>
+        <div id="scroll" class="scroll">
+          <section id="welcome" class="welcome">
+            <div class="hero-mark">✳</div>
+            <h1>What can we create today?</h1>
+            <p>Your private AI workspace. Powered by your Mac.</p>
+            <div class="suggestions">
+              <button
+                data-prompt="Help me design a secure REST API for my Angular and Laravel marketplace."
+              >
+                <span class="suggest-icon">⌘</span
+                ><strong>Build something</strong
+                ><small>Plan, write and review code</small
+                ><span class="arrow">↗</span>
+              </button>
+              <button
+                data-prompt="Explain a complex cybersecurity concept with a practical example."
+              >
+                <span class="suggest-icon">◇</span
+                ><strong>Learn something</strong
+                ><small>Explore and understand ideas</small
+                ><span class="arrow">↗</span>
+              </button>
+              <button
+                data-prompt="Write a creative travel video description for a scenic hill and lake."
+              >
+                <span class="suggest-icon">✎</span
+                ><strong>Write something</strong
+                ><small>Draft, refine and brainstorm</small
+                ><span class="arrow">↗</span>
+              </button>
+              <button
+                data-prompt="Help me break a complex project into manageable steps."
+              >
+                <span class="suggest-icon">☷</span
+                ><strong>Work through a problem</strong
+                ><small>Reason, plan and make decisions</small
+                ><span class="arrow">↗</span>
+              </button>
+            </div>
+          </section>
+          <section
+            id="messages"
+            aria-live="polite"
+            aria-label="Conversation"
+          ></section>
+        </div>
+        <div class="composer-wrap">
+          <div id="notice" role="status" class="notice" hidden></div>
+          <form id="composer">
+            <textarea
+              id="prompt"
+              rows="2"
+              placeholder="Ask anything…"
+              aria-label="Your message"
+            ></textarea>
+            <div class="composer-bar">
+              <span class="composer-hint"
+                ><span class="tiny-dot"></span>
+                <span id="routeHint">Automatic model selection</span> · Enter to
+                send</span
+              ><button
+                type="submit"
+                id="sendBtn"
+                class="send"
+                title="Send message"
+              >
+                ↑</button
+              ><button
+                type="button"
+                id="stopBtn"
+                class="send stop"
+                hidden
+                title="Stop response"
+              >
+                ■
+              </button>
+            </div>
+          </form>
+          <p class="footer">
+            Your conversations stay in this browser. AI can make mistakes.
+          </p>
+        </div>
+      </main>
+    </div>
+    <dialog id="settings">
+      <div class="dialog-header">
+        <div>
+          <h2>Settings</h2>
+          <p>Configure your local chat experience.</p>
+        </div>
+        <button class="icon close-dialog" aria-label="Close">×</button>
+      </div>
+      <label class="field"
+        >Theme<select id="theme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select></label
+      ><label class="field"
+        >Context length<select id="context">
+          <option value="2048">2,048 tokens</option>
+          <option value="4096">4,096 tokens (recommended)</option>
+          <option value="8192">8,192 tokens</option>
+          <option value="16384">16,384 tokens</option>
+        </select></label
+      ><label class="field"
+        >Temperature <span id="tempValue">0.7</span
+        ><input type="range" id="temp" min="0" max="2" step="0.1" /></label
+      ><label class="field"
+        >System instructions<textarea
+          id="system"
+          rows="3"
+          placeholder="Optional instructions for the AI"
+        ></textarea></label
+      ><button class="primary" id="saveSettings">Save settings</button>
+    </dialog>
+    <dialog id="models">
+      <div class="dialog-header">
+        <div>
+          <h2>Installed models</h2>
+          <p>Discovered directly from your Ollama server.</p>
+        </div>
+        <button class="icon close-dialog" aria-label="Close">×</button>
+      </div>
+      <details id="importPanel">
+        <summary>Import GGUF</summary>
+        <form id="importForm">
+          <label>Local GGUF file<input id="gguf" type="file" accept=".gguf" required></label>
+          <label>Model name<input id="localName" required maxlength="127" placeholder="my-model:q4" autocomplete="off"></label>
+          <small>Use a trusted single-file model up to 64 GiB. Allow space for a temporary copy and Ollama storage.</small>
+          <button class="primary">Import into Ollama</button>
+        </form>
+      </details>
+      <p id="modelStatus" role="status"></p>
+      <progress id="uploadProgress" hidden aria-label="Import progress"></progress>
+      <input id="filterModels" type="search" aria-label="Search models" placeholder="Search by name, family or quantization">
+      <div id="modelList"></div>
+      <button class="primary" id="refreshModels">Refresh list</button>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
