@@ -35,7 +35,9 @@
         <div class="side-label">RECENT CHATS</div>
         <nav id="history" aria-label="Chat history"></nav>
         <div class="side-bottom">
-          <button id="modelsBtn" class="side-action">
+          <a href="/studio.html#models" class="side-action studio-link"
+            ><span>▧</span> Studio & model manager <span>↗</span></a
+          ><button id="modelsBtn" class="side-action">
             <span>▤</span> Installed models
             <span id="modelCount" class="count">—</span></button
           ><button id="settingsBtn" class="side-action">
@@ -144,8 +146,18 @@
             <div class="composer-bar">
               <span class="composer-hint"
                 ><span class="tiny-dot"></span>
-                <span id="routeHint">Automatic model selection</span> · Enter to
-                send</span
+                <span id="routeHint">Automatic model selection</span> ·
+                <label class="knowledge-toggle"
+                  ><input type="checkbox" id="knowledgeEnabled" />
+                  Documents</label
+                ></span
+              ><button
+                type="button"
+                id="voiceBtn"
+                class="secondary"
+                title="Record a voice message"
+              >
+                🎙</button
               ><button
                 type="submit"
                 id="sendBtn"
@@ -209,18 +221,6 @@
         </div>
         <button class="icon close-dialog" aria-label="Close">×</button>
       </div>
-      <details id="importPanel">
-        <summary>Import GGUF</summary>
-        <form id="importForm">
-          <label>Local GGUF file<input id="gguf" type="file" accept=".gguf" required></label>
-          <label>Model name<input id="localName" required maxlength="127" placeholder="my-model:q4" autocomplete="off"></label>
-          <small>Use a trusted single-file model up to 64 GiB. Allow space for a temporary copy and Ollama storage.</small>
-          <button class="primary">Import into Ollama</button>
-        </form>
-      </details>
-      <p id="modelStatus" role="status"></p>
-      <progress id="uploadProgress" hidden aria-label="Import progress"></progress>
-      <input id="filterModels" type="search" aria-label="Search models" placeholder="Search by name, family or quantization">
       <div id="modelList"></div>
       <button class="primary" id="refreshModels">Refresh list</button>
     </dialog>
